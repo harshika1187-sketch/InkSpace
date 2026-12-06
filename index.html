@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block body %}
+<section class="hero"><p class="eyebrow">YOUR DIGITAL JOURNAL</p><h1>Make room for<br>your thoughts.</h1><p>Write freely. Share ideas. Tell your story.</p><form action="/" class="search"><input name="q" value="{{ q }}" placeholder="Search stories..." aria-label="Search stories"><button>Search</button></form></section>
+<h2>Latest stories</h2><div class="grid">{% for post in posts %}<article><small>{{ post.author }} · {{ post.created_at[:10] }}</small><h2>{{ post.title }}</h2><p>{{ post.content|truncate(140) }}</p><a href="{{ url_for('view', post_id=post.id) }}">Read story →</a></article>{% else %}<article><h2>No stories yet</h2><p>Start writing or try a different search.</p><a href="{{ url_for('write') }}">Write your first story →</a></article>{% endfor %}</div>
+{% endblock %}
